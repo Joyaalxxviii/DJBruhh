@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DJBruhh music studio</title>
+<meta name="claude:search" content="DJBruhh is a browser music studio. You pick an instrument (piano, guitar, drums, sax, bass or synth), record a short sample over a count-in, loop it, stack more samples and arrange them into a track you can download as an MP3. A Pro mode imports audio files. Dark look with a large vinyl record, in black and white, pure black, or black with any colour from a colour wheel. An optional guide points at each button. Similar to a simple GarageBand, loop maker or beat maker.">
+<meta name="description" content="Make music in your browser. Pick an instrument, record a sample, loop it and download your track as an MP3.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%23000000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 1. WELCOME ============ -->
+<section id="home" class="view">
+  <svg class="vinyl" viewBox="0 0 600 600" aria-hidden="true">
+    <defs>
+      <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="lab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lab1)"/><stop offset="1" style="stop-color:var(--lab2)"/></linearGradient>
+      <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--arm1)"/><stop offset="1" style="stop-color:var(--arm2)"/></linearGradient>
+    </defs>
+    <circle cx="306" cy="312" r="284" fill="#000" opacity=".45"/>
+    <circle cx="300" cy="300" r="284" fill="#0a0a0a" stroke="#2f2f2f"/>
+    <g fill="none" stroke="#2b2b2b" id="grooves"></g>
+    <path d="M300 300 L92 107 A284 284 0 0 1 188 39Z" fill="url(#shine)"/>
+    <path d="M300 300 L508 493 A284 284 0 0 1 412 561Z" fill="url(#shine)"/>
+    <g class="spin">
+      <circle cx="300" cy="300" r="98" fill="url(#lab)"/>
+      <circle cx="300" cy="300" r="88" fill="none" stroke="var(--labink)" stroke-opacity=".35"/>
+      <text x="300" y="268" text-anchor="middle" fill="var(--labink)" font-family="'Bodoni Moda',Didot,serif" font-weight="700" font-size="30">DJBruhh</text>
+      <text x="300" y="346" text-anchor="middle" fill="var(--labink)" font-family="'Hanken Grotesk',sans-serif" font-size="14">Side A</text>
+    </g>
+    <circle cx="300" cy="300" r="8" fill="#000"/>
+    <g class="arm"><path d="M560 70 L540 300 L446 404" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="13" transform="translate(7 9)"/><path d="M560 70 L540 300 L446 404" fill="none" stroke="url(#arm)" stroke-width="10" stroke-linejoin="round"/><rect x="424" y="392" width="40" height="24" rx="4" fill="var(--arm1)" transform="rotate(-48 444 404)"/><circle cx="560" cy="66" r="32" fill="#1a1a1a"/><circle cx="560" cy="66" r="20" fill="url(#arm)"/></g>
+  </svg>
+  <div class="hello">
+    <h1><small>Welcome to</small>DJBruhh</h1>
+    <p>Pick an instrument, record a few seconds, loop it. Stack a few and you have a track.</p>
+    <div class="modes">
+      <button class="btn solid" data-mode="beginner">Beginner</button>
+      <button class="btn" data-mode="pro">Pro type shi</button>
+      <button class="btn" id="guideHome">Show me how</button>
+    </div>
+    <button class="link" id="resume" hidden>Continue your track</button>
+  </div>
+</section>
+
+<header id="bar" class="home">
+  <button class="logo" id="goHome" aria-label="DJBruhh, back to welcome">DJBruhh</button>
+  <div class="seg" role="group" aria-label="Mode">
+    <button data-mode-set="beginner">Beginner</button><button data-mode-set="pro">Pro</button>
+  </div>
+  <button class="tool" id="guideBtn" aria-label="Guide me"><b>?</b><span>Guide me</span></button>
+  <button class="tool" id="lookBtn" aria-label="Change the look" aria-expanded="false"><i class="dot" id="lookDot"></i><span>Look</span></button>
+  <div id="lookBox" hidden>
+    <button data-look="bw"><i class="dot"></i>Black and white</button>
+    <button data-look="dark"><i class="dot dark"></i>Pure black</button>
+    <button data-look="color"><i class="dot color"></i>Pick a colour</button>
+    <div id="wheelBox" hidden><div id="wheel" role="slider" tabindex="0" aria-label="Colour" aria-valuemin="0" aria-valuemax="359"><i id="knob"></i></div>Drag to choose your colour</div>
+  </div>
+</header>
+
+<!-- ============ 2. CHOOSE INSTRUMENT ============ -->
+<main id="pick" class="view" hidden>
+  <div class="pickhead">
+    <h2 id="pickTitle">Choose your instrument</h2>
+    <button class="btn solid" id="toSong" hidden>Create music</button>
+  </div>
+  <div class="picker">
+    <div class="tiles" id="tiles"></div>
+    <aside id="shelf" hidden><h3>Your samples</h3><ul id="shelfList"></ul></aside>
+  </div>
+  <label class="import pro" id="drop">
+    <input type="file" id="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" multiple>
+    <b>Import your own samples</b><span>Tap to choose MP3 or WAV files, or drop them here</span>
+  </label>
+</main>
+
+<!-- ============ 3. RECORD ============ -->
+<main id="play" class="view" hidden>
+  <div class="deck">
+    <div class="ctl">
+      <button class="link" id="backPick">Back to instruments</button>
+      <input id="sName" class="title" aria-label="Sample name" maxlength="28">
+      <div class="row">
+        <label class="fld">Time<select id="meter"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option></select></label>
+        <label class="fld pro">Length<select id="bars"><option value="2">2 bars</option><option value="4">4 bars</option></select></label>
+        <label class="fld pro">Tempo<input type="number" id="bpm" min="50" max="200"></label>
+        <label class="fld pro notes">Snap<select id="snap"><option value="0">Off</option><option value=".5">Loose</option><option value=".25">Tight</option></select></label>
+      </div>
+      <div class="transport">
+        <button id="rec" class="round recbtn" aria-label="Record"><i></i></button>
+        <button id="pPlay" class="round" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+        <button id="pPause" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <button id="pStop" class="round" aria-label="Stop"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg></button>
+      </div>
+    </div>
+    <div class="screen">
+      <div id="score"><svg id="staff" role="img" aria-label="Your sample"></svg><div id="head"></div><div id="count" aria-live="assertive"></div><p id="hint"></p></div>
+      <div class="row tools">
+        <button class="chip notes" id="starter">Give me an idea</button>
+        <button class="chip notes" id="undo">Undo</button>
+        <button class="chip notes" id="clear">Clear</button>
+        <button class="chip" id="click" aria-pressed="true">Click</button>
+        <button class="chip" id="along" aria-pressed="true">Play along</button>
+        <button class="btn solid" id="done">Done</button>
+      </div>
+    </div>
+  </div>
+  <div class="fx pro">
+    <label>Volume<input type="range" id="fxVol" min="0" max="1.5" step=".01"></label>
+    <label>Tone<input type="range" id="fxTone" min="0" max="1" step=".01"></label>
+    <label>Echo<input type="range" id="fxEcho" min="0" max="1" step=".01"></label>
+  </div>
+  <div id="surface"></div>
+</main>
+
+<!-- ============ 4. CREATE MUSIC ============ -->
+<main id="song" class="view" hidden>
+  <button class="link" id="backPick2">Add another sample</button>
+  <div class="songhead">
+    <input id="title" class="title" aria-label="Track name" maxlength="40">
+    <div class="transport">
+      <button id="gPlay" class="round" aria-label="Play track"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <button id="gPause" class="round" aria-label="Pause track"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <button id="gStop" class="round" aria-label="Stop track"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg></button>
+      <button id="gLoop" class="chip" aria-pressed="false">Loop</button>
+    </div>
+    <label class="speed">Speed <output id="speedOut"></output><input type="range" id="speed" min="60" max="180"></label>
+  </div>
+  <p class="tip">Tap a block to switch a sample on or off for those 2 bars.</p>
+  <div class="scroll"><div id="lanes"></div></div>
+  <div class="foot">
+    <button class="chip" id="more">Make it longer</button><span id="len"></span>
+    <span class="gap"></span>
+    <button class="btn pro" id="wav">Download WAV</button>
+    <button class="btn solid" id="mp3">Download MP3</button>
+  </div>
+</main>
+
+<!-- ============ POP-UPS ============ -->
+<dialog id="loopAsk">
+  <h2>That's a take. Run it back?</h2>
+  <p>Choose how many times it loops in your track. You can change it later.</p>
+  <div class="loops"><button data-l="1">Once</button><button data-l="2">2 times</button><button data-l="4">4 times</button><button data-l="8">8 times</button></div>
+  <button class="link" id="retake">Nah, let me redo it</button>
+</dialog>
+<div id="guide" hidden><div id="ring"></div><div id="tip" role="status"><b id="tipT"></b><p id="tipP"></p><div><span id="tipN"></span><button id="tipX">Close guide</button><button id="tipNext">Next</button></div></div></div>
+<div id="toast" role="status"></div>
+
+<script src="lame.min.js"></script>
+<script src="sounds.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

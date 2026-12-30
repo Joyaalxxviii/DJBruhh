@@ -575,7 +575,10 @@
   }
 
   /* ---------- start up ---------- */
-  $('grooves').innerHTML = Array.from({ length: 21 }, (_, i) => `<circle cx="300" cy="300" r="${112 + i * 8}" stroke-width="${i % 6 === 5 ? 3 : 1}"/>`).join('');
+  $('wave').innerHTML = Array.from({ length: 80 }, (_, i) => {
+    const env = .3 + .7 * Math.abs(Math.sin(Math.PI * i / 79)) ** .7, w = Math.abs(Math.sin(i * .42) * .55 + Math.sin(i * 1.13) * .3 + Math.sin(i * 2.9) * .25);
+    return `<i style="height:${Math.round(22 + env * w * 78)}%;animation-duration:${(.5 + (i * 7 % 9) / 12).toFixed(2)}s;animation-delay:-${((i * 5 % 11) / 9).toFixed(2)}s"></i>`;
+  }).join('');
   $$('[data-mode]').forEach(b => b.onclick = () => { mode(b.dataset.mode); show('pick'); wake(); });
   $$('[data-mode-set]').forEach(b => b.onclick = () => mode(b.dataset.modeSet));
   $('goHome').onclick = () => show('home');

@@ -1,11 +1,9 @@
 /* DJBruhh: the three looks. Change colours here and the whole site follows. */
-:root{--display:"Bodoni Moda",Didot,"Bodoni MT",serif;--body:"Hanken Grotesk",system-ui,sans-serif;color-scheme:dark;--artk:#0a0a0a;--artw:#fff}
+:root{--display:"Bodoni Moda",Didot,"Bodoni MT",serif;--body:"Hanken Grotesk",system-ui,sans-serif;color-scheme:dark;--artk:#0a0a0a;--wave:#fff;--artw:#fff}
 
 /* 1. Black and white */
 :root,:root[data-look=bw]{--bg:#000;--soft:#161616;--line:#3d3d3d;--ink:#fff;--mute:#b9b9b9;--hot:#fff;
   --a1:#2b2b2b;--a2:#5c5c5c;--a3:#c4c4c4;
-  --home:linear-gradient(105deg,#fff 43%,#000 43.1%);--homem:linear-gradient(170deg,#fff 43%,#000 43.1%);
-  --lab1:#fff;--lab2:#d2d2d2;--labink:#000;--arm1:#f2f2f2;--arm2:#7d7d7d;
   --btn:#fff;--btnink:#000;--on:#5c5c5c;
   --paper:#fff;--pink:#000;--note:#000;--noteoff:#c6c6c6;--dropped:#8a8a8a;
   --t1:#fff;--t1i:#000;--t2:#1b1b1b;--t2i:#fff;
@@ -13,10 +11,8 @@
   --neck:#0c0c0c;--c1:#fff;--c1i:#000;--c2:#636363;--c2i:#fff}
 
 /* 2. Pure black */
-:root[data-look=dark]{--soft:#0b0b0b;--line:#2c2c2c;--ink:#ededed;--mute:#9b9b9b;--hot:#d8d8d8;
+:root[data-look=dark]{--wave:#b4b4b4;--soft:#0b0b0b;--line:#2c2c2c;--ink:#ededed;--mute:#9b9b9b;--hot:#d8d8d8;
   --a1:#1c1c1c;--a2:#404040;--a3:#8e8e8e;--artw:#dcdcdc;
-  --home:#000;--homem:#000;
-  --lab1:#2b2b2b;--lab2:#141414;--labink:#ededed;--arm1:#9a9a9a;--arm2:#3b3b3b;
   --btn:#262626;--btnink:#fff;--on:#333;
   --paper:#0e0e0e;--pink:#ededed;--note:#dcdcdc;--noteoff:#3a3a3a;--dropped:#777;
   --t1:#1f1f1f;--t1i:#ededed;--t2:#1f1f1f;--t2i:#ededed;
@@ -24,10 +20,8 @@
   --neck:#080808;--c1:#d0d0d0;--c1i:#000;--c2:#3a3a3a;--c2i:#fff}
 
 /* 3. Your colour and black. --c comes from the colour wheel */
-:root[data-look=color]{--k:color-mix(in srgb,var(--c) 14%,#000);--soft:color-mix(in srgb,var(--c) 11%,#000);--line:color-mix(in srgb,var(--c) 38%,#000);--ink:#fff;--mute:color-mix(in srgb,var(--c) 30%,#d0d0d0);--hot:var(--c);
+:root[data-look=color]{--wave:var(--c);--k:color-mix(in srgb,var(--c) 14%,#000);--soft:color-mix(in srgb,var(--c) 11%,#000);--line:color-mix(in srgb,var(--c) 38%,#000);--ink:#fff;--mute:color-mix(in srgb,var(--c) 30%,#d0d0d0);--hot:var(--c);
   --a1:color-mix(in srgb,var(--c) 32%,#000);--a2:color-mix(in srgb,var(--c) 62%,#000);--a3:color-mix(in srgb,var(--c) 55%,#fff);
-  --home:linear-gradient(105deg,var(--c) 43%,#000 43.1%);--homem:linear-gradient(170deg,var(--c) 43%,#000 43.1%);
-  --lab1:var(--c);--lab2:var(--a2);--labink:var(--onc);--arm1:#fff;--arm2:#8b8b8b;
   --btn:var(--c);--btnink:var(--onc);--on:color-mix(in srgb,var(--c) 45%,#000);
   --paper:#0c0c0c;--pink:#fff;--note:var(--c);--noteoff:#3a3a3a;--dropped:#fff;
   --t1:var(--c);--t1i:var(--onc);--t2:var(--k);--t2i:#fff;
@@ -62,25 +56,25 @@ input[type=range]{accent-color:var(--hot);width:100%;height:32px;margin:0}
 .title{width:100%;background:none;border:0;border-bottom:1px solid transparent;padding:0;font:700 clamp(32px,5vw,46px)/1.15 var(--display);text-overflow:ellipsis}
 .title:hover,.title:focus{border-color:var(--hot);outline:0}
 
-/* welcome */
-#home{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:grid;align-items:center;background:var(--home)}
-.vinyl{position:absolute;width:min(112vh,78vw);left:max(-24vh,-16vw);top:50%;transform:translateY(-50%)}
-.spin{transform-origin:300px 300px;animation:spin 9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hello{position:relative;margin-left:auto;width:min(46vw,620px);padding:32px max(5vw,16px) 32px 0}
-.hello h1{font-size:clamp(56px,9.4vw,140px);line-height:.95;letter-spacing:-.02em}
-.hello small{display:block;font-size:.34em;font-weight:500;letter-spacing:0;margin-bottom:.35em}
-.hello p{max-width:34ch;font-size:18px;margin:24px 0 32px}
-.modes{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-.modes .btn{width:220px;min-height:60px;font-size:18px}
-#resume{display:block;margin:16px 0 0 auto;color:var(--ink)}
-@media(max-width:760px){
-  #home{align-items:end;background:var(--homem)}
-  .vinyl{width:min(118vw,68vh);left:50%;top:-4vh;transform:translateX(-58%)}
-  .hello{width:100%;margin:0;padding:min(50vh,100vw) 20px 22px}
-  .modes{gap:10px}.modes .btn{min-height:52px}#resume{margin-top:4px}
-  .hello h1{font-size:clamp(56px,19vw,96px)}
-  .hello p{margin:14px 0 22px;font-size:17px}
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:block}
+/* first page: the name cut by a soundwave. --p is the gap between lines */
+#home{--p:1.25vw;position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#000}
+#wave{position:absolute;left:0;right:0;top:0;height:88%;display:flex;align-items:center}
+#wave i{flex:none;width:var(--p);display:flex;justify-content:flex-end;animation:beat2 1s ease-in-out infinite alternate}
+#wave i::after{content:"";width:calc(var(--p)*.256);border-radius:9px;background:var(--wave)}
+@keyframes beat2{from{transform:scaleY(.4)}}
+#home h1{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;white-space:nowrap;font:400 min(27vw,62vh)/1.25 Anton,Impact,"Arial Narrow Bold",sans-serif;color:transparent;background:repeating-linear-gradient(90deg,var(--wave) 0 calc(var(--p)*.744),#000 calc(var(--p)*.744) var(--p));-webkit-background-clip:text;background-clip:text}
+.modes{position:absolute;left:0;right:0;bottom:38px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;padding:0 20px}
+.modes .btn{min-height:60px;padding:0 38px;font-size:18px}
+.modes .btn:not(.solid){background:#000}.modes .btn:not(.solid):hover{background:#262626}
+#resume{color:#fff;flex-basis:100%;margin:-4px 0 -20px}
+@media(max-width:760px) and (orientation:portrait){
+  #home{--p:2.5vw;min-height:max(100svh,640px)}
+  #wave{height:66%}
+  #home h1{top:33%;font-size:min(41vw,27vh);line-height:1.12}
+  #home h1 span{display:block}
+  .modes{flex-direction:column;align-items:stretch;gap:10px;bottom:24px}
+  .modes .btn{min-height:56px}#resume{flex-basis:auto;margin:0 0 -10px}
 }
 
 /* header */

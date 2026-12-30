@@ -35,4 +35,5 @@ Your track saves in the browser you made it in. Clearing that browser's site dat
 | `style.css` | The look. The three colour modes are at the top |
 | `sounds.js` | The instruments, all generated in code |
 | `app.js` | Recording, looping, arranging, downloading, the guide and the look switch |
+| `anton.woff2` | The font for the big name ([Anton](https://fonts.google.com/specimen/Anton), OFL) |
 | `lame.min.js` | [lamejs](https://github.com/zhuker/lamejs) 1.2.1, the MP3 encoder (LGPL) |

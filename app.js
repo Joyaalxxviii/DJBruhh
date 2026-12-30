@@ -45,6 +45,7 @@
     R.setEcho(unit() / M()[1] * .75);
     return R;
   }
+  const wake = () => { try { audio(); } catch (e) { console.error(e); toast("Sound couldn't start in this browser. Try Chrome, Edge or Safari."); } };   // sound trouble never blocks the screens
   const chan = (r, s) => r.chan(s.id, s);
   const lag = () => Math.min(.25, R.ctx.outputLatency || R.ctx.baseLatency || 0);
   const now = () => (R.ctx.currentTime - lag() - T.t0) / unit();
@@ -560,7 +561,7 @@
     tip.style.setProperty('--ax', clamp(mid - x, 24, w - 24) + 'px');
   }
   function closeGuide() { step = shown = -1; $('guide').hidden = true; }
-  const startGuide = () => { audio(); shown = -1; step = 0; show('pick'); };
+  const startGuide = () => { shown = -1; step = 0; show('pick'); wake(); };
   $('guideBtn').onclick = startGuide; $('guideHome').onclick = () => { mode('beginner'); startGuide(); };
   $('tipX').onclick = closeGuide;
   $('tipNext').onclick = () => { if (step === STEPS.length - 1) { closeGuide(); toast('Go make something'); } else step++; };
@@ -575,10 +576,10 @@
 
   /* ---------- start up ---------- */
   $('grooves').innerHTML = Array.from({ length: 21 }, (_, i) => `<circle cx="300" cy="300" r="${112 + i * 8}" stroke-width="${i % 6 === 5 ? 3 : 1}"/>`).join('');
-  $$('[data-mode]').forEach(b => b.onclick = () => { audio(); mode(b.dataset.mode); show('pick'); });
+  $$('[data-mode]').forEach(b => b.onclick = () => { mode(b.dataset.mode); show('pick'); wake(); });
   $$('[data-mode-set]').forEach(b => b.onclick = () => mode(b.dataset.modeSet));
   $('goHome').onclick = () => show('home');
-  $('resume').onclick = () => { audio(); show('song'); };
+  $('resume').onclick = () => { show('song'); wake(); };
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (view === 'play') { staff(); if (!held.size && !cur.clip) surface(); } }, 150); });
   try { const d = JSON.parse(localStorage.getItem(KEY)); if (d?.samples) S = { ...S, ...d }; } catch (e) {}
   look(); mode(S.mode); show('home'); frame();

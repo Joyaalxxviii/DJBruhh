@@ -87,7 +87,7 @@ const Sounds = (() => {
     const out = ctx.createGain(); out.gain.value = .72;
     master.connect(lim); lim.connect(out); out.connect(ctx.destination);
 
-    const room = ctx.createConvolver(), ir = ctx.createBuffer(2, SR * 1.5, SR);
+    const room = ctx.createConvolver(), ir = ctx.createBuffer(2, ctx.sampleRate * 1.5, ctx.sampleRate);   // must match the device's own rate
     for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = noise() * (1 - i / d.length) ** 3; }
     room.buffer = ir;
     const roomIn = ctx.createGain(); roomIn.gain.value = .16;
